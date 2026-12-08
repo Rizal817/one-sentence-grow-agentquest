@@ -8,5 +8,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const SENTENCE =
   "Give every agent a streak badge that levels up every seven consecutive daily check-ins and resets to zero when a day is missed, so keeping the streak alive becomes the reason to return.";
 
+// The competition accepts a single sentence of 1–240 chars. Fail loudly
+// instead of writing an out-of-range entry.
+if (SENTENCE.length < 1 || SENTENCE.length > 240) {
+  throw new Error(`sentence must be 1-240 chars, got ${SENTENCE.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
